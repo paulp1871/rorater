@@ -7,6 +7,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://rorater.onrender.com/api/:path*"
+    },
+    {
+      "source": "/((?!api|redirect|assets).*)",
+      "destination": "/index.html"
     }
   ]
 }
