@@ -22,6 +22,12 @@ interface Manifest {
   aabb: { min: Vec3; max: Vec3 }
 }
 
+function hashToUrl(hash: string): string {
+  let i = 31
+  for (let t = 0; t < hash.length; t++) i ^= hash.charCodeAt(t)
+  return `https://t${i % 8}.rbxcdn.com/${hash}`
+}
+
 interface Props {
   manifestUrl: string
 }
@@ -57,16 +63,16 @@ function Avatar3DViewer({ manifestUrl }: Props) {
 
       // The MTL references its textures by bare hash; rewrite each to the correct
       // CDN URL so the TextureLoader can fetch them.
-      const mtlText = await fetchText(manifest.mtl)
+      const mtlText = await fetchText(hashToUrl(manifest.mtl))
       const rewrittenMtl = mtlText.replace(
         /^(map_\w+\s+)(\S+)/gm,
-        (_, prefix: string, file: string) => prefix + file,
+        (_, prefix: string, file: string) => prefix + hashToUrl(file),
       )
 
       const materials = new MTLLoader().parse(rewrittenMtl, '')
       materials.preload()
 
-      const objText = await fetchText(manifest.obj)
+      const objText = await fetchText(hashToUrl(manifest.obj))
       const model = new OBJLoader().setMaterials(materials).parse(objText)
 
       if (disposed) {
