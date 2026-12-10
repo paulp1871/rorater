@@ -55,8 +55,8 @@ the browser only ever talks to one origin.
   directly — they import typed functions. This keeps error handling and the API
   surface in one place.
 - **Same-origin by design.** The app only ever calls relative `/api/...` paths.
-  In development, `vite.config.ts` proxies `/api` to the Express server, so the
-  browser stays on one origin and CORS never enters the picture. No backend URL
+  In development, `vite.config.ts` proxies `/api` to the backend's nginx entry
+  point, so the browser stays on one origin and CORS never enters the picture. No backend URL
   is hardcoded in app code.
 - **Code-splitting the heavy stuff.** Three.js (~140 KB gzipped) is pulled in
   only by the avatar viewer, so the routes that use it are `React.lazy`-loaded
@@ -99,11 +99,13 @@ rendering.
 
 ```sh
 npm install
-npm run dev      # Vite dev server at http://localhost:5173, proxying /api → :3000
+npm run dev      # Vite dev server at http://localhost:5173, proxying /api → http://localhost
 ```
 
-Start `rorater-api` (its own `npm run dev`, listening on port 3000) alongside it
-for the full stack.
+Start the backend alongside it by running `docker compose up --build` in the
+`rorater-api` repo. The frontend itself runs directly on the host, not in a
+container: Vite forwards `/api` to the stack's nginx on port 80, which passes it
+to the API container.
 
 ## Scripts
 

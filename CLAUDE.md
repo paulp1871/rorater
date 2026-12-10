@@ -23,9 +23,9 @@ There is no test framework configured yet.
 
 ## Backend Connection
 
-`vite.config.ts` proxies `/api` to `http://localhost:3000` (the `rorater-api` Express server). Always call the backend with relative `/api/...` paths so the browser stays on one origin and avoids CORS. Do not hardcode `http://localhost:3000` in app code.
+`vite.config.ts` proxies `/api` to `http://localhost` (port 80), where nginx in the `rorater-api` Docker Compose stack forwards to the Express container. The API's own port 3000 is not published on the host. Always call the backend with relative `/api/...` paths so the browser stays on one origin and avoids CORS. Do not hardcode the backend URL in app code.
 
-To run the full stack, start `rorater-api` (`npm run dev` in that repo) **and** this app's dev server.
+To run the full stack, start `rorater-api` (`docker compose up --build` in that repo) **and** this app's dev server (`npm run dev`, not containerized).
 
 The search endpoint is `GET /api/roblox/users/search?keyword=<string>`, returning `{ users: [...] }`. Keep the types in `src/api/types.ts` in sync with that response shape.
 

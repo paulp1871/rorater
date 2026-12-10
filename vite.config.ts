@@ -10,8 +10,9 @@ export default defineConfig({
   ],
   server: {
     proxy: {
-      // Forward API calls to the Express server so the browser stays on one origin (no CORS).
-      '/api': 'http://localhost:3000',
+      // Forward API calls to the rorater-api Docker stack so the browser stays on one origin
+      // (no CORS). nginx on port 80 is its only entry point; the API container isn't published.
+      '/api': 'http://localhost',
     },
   },
 })
